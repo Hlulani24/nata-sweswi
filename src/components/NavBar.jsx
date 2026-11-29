@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight, ShoppingBag } from "lucide-react";
 import { basket, useBasket } from "../lib/basket.js";
 import { href } from "../lib/router.js";
-import { Logo } from "./Brand.jsx";
 
 const LINKS = [
   ["collections", "Shop"],
@@ -51,7 +50,7 @@ export default function NavBar({ path }) {
           }`}
         >
           <a href={href()} aria-label="Nata Sweswi home" className="shrink-0">
-            <Logo className="h-9 md:h-10" />
+            <img src="/images/logo-main.png" alt="Nata Sweswi Clothing & Branding" className="h-11 w-auto select-none md:h-12" draggable="false" />
           </a>
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
