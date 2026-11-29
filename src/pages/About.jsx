@@ -15,6 +15,7 @@ const COLLECTIONS = [
   ["Streetwear Collection", "Oversized fits, graphic designs, puffer jackets"],
   ["Sports & Active Collection", "Tracksuits, training gear, gym wear"],
   ["Accessories", "Caps, bags, socks, beanies"],
+  ["Graphic Design Services", "Logo design, apparel design, poster & flyers, social media graphic, business cards, branding & more"],
 ];
 
 export default function About() {

@@ -121,7 +121,7 @@ export default function CustomOrder({ params }) {
             <span className="text-blood">yours.</span>
           </h1>
           <p className="reveal mt-6 max-w-md text-base leading-relaxed text-ink/65 md:text-lg" data-d="2">
-            For crews, teams, schools, events and one-off ideas. Tell us what you need — the more detail, the
+            For crews, teams, schools, events and once-off ideas. Tell us what you need — the more detail, the
             better the quote. No payment is taken on this site.
           </p>
 

@@ -35,7 +35,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-20 pt-10 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:pb-28 lg:pt-14">
           <div>
             <p className="reveal eyebrow inline-flex items-center gap-2 border-2 border-ink bg-white px-3 py-1.5">
-              <Walker size={9} color="#E3181E" /> Nata Sweswi Clothing
+              <Walker size={9} color="#E3181E" /> Nata Sweswi Clothing & Branding
             </p>
             <h1 className="reveal h-display mt-6 text-[5.2rem] sm:text-[7rem] lg:text-[9.2rem]" data-d="1">
               Arrive
