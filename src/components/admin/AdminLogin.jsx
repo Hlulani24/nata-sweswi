@@ -3,19 +3,19 @@ import { Lock, Loader2 } from "lucide-react";
 import { IS_SUPABASE } from "../../lib/supabase.js";
 import { DEMO_PASSCODE } from "../../hooks/useAuth.js";
 import { href } from "../../lib/router.js";
+import PasswordField from "./PasswordField.jsx";
 
 export default function AdminLogin({ auth }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [info, setInfo] = useState("");
 
   async function onSubmit(e) {
     e.preventDefault();
     setBusy(true);
     setError("");
-    const r = await auth.signIn(email, password);
+    const r = await auth.signIn(email.trim(), password);
     if (r.error) setError(r.error);
     setBusy(false);
   }
@@ -48,14 +48,11 @@ export default function AdminLogin({ auth }) {
               className="field"
             />
           )}
-          <input
-            type="password"
-            required
+          <PasswordField
             autoComplete="current-password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder={IS_SUPABASE ? "Password" : "Passcode"}
-            className="field"
           />
         </div>
 
@@ -65,25 +62,11 @@ export default function AdminLogin({ auth }) {
           </p>
         )}
 
-        {info && <p role="status" className="mt-4 text-sm font-semibold text-mint">{info}</p>}
-
         <button disabled={busy} className="btn-sun mt-6 w-full disabled:opacity-60">
           {busy ? <Loader2 size={17} className="animate-spin" /> : "Sign in"}
         </button>
         {IS_SUPABASE && (
-          <button
-            type="button"
-            onClick={async () => {
-              setError("");
-              setInfo("");
-              if (!email) return setError("Type your email above first, then tap “Forgot password?”.");
-              const r = await auth.sendResetEmail(email);
-              r.error ? setError(r.error) : setInfo("Check your inbox for a reset link.");
-            }}
-            className="mt-4 block w-full text-center text-xs font-semibold text-bone/60 hover:text-sun"
-          >
-            Forgot password?
-          </button>
+          <p className="mt-4 text-center text-xs text-bone/45">Forgot your password? Ask the site owner to reset it.</p>
         )}
         <a href={href()} className="mt-5 block text-center text-xs font-semibold text-bone/50 hover:text-sun">
           ← Back to the website

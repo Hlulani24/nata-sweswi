@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Loader2, KeyRound, UserRound, Mail } from "lucide-react";
 import { IS_SUPABASE } from "../../lib/supabase.js";
+import PasswordField from "./PasswordField.jsx";
 
 export default function SettingsTab({ auth, notify }) {
   const [cur, setCur] = useState("");
@@ -53,9 +54,9 @@ export default function SettingsTab({ auth, notify }) {
           </p>
         )}
         <div className="mt-5 space-y-4">
-          <input type="password" required autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} placeholder={`Current ${word}`} className="field" />
-          <input type="password" required minLength={8} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={`New ${word} (8+ characters)`} className="field" />
-          <input type="password" required minLength={8} autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} placeholder={`Repeat new ${word}`} className="field" />
+          <PasswordField autoComplete="current-password" value={cur} onChange={(e) => setCur(e.target.value)} placeholder={`Current ${word}`} />
+          <PasswordField minLength={8} autoComplete="new-password" value={next} onChange={(e) => setNext(e.target.value)} placeholder={`New ${word} (8+ characters)`} />
+          <PasswordField minLength={8} autoComplete="new-password" value={again} onChange={(e) => setAgain(e.target.value)} placeholder={`Repeat new ${word}`} />
         </div>
         {error && (
           <p role="alert" className="mt-4 text-sm font-semibold text-ruby">
@@ -67,7 +68,7 @@ export default function SettingsTab({ auth, notify }) {
         </button>
         {IS_SUPABASE && (
           <p className="mt-4 text-xs text-bone/45">
-            Forgot it? Sign out and use “Forgot password?” on the login page to get an email link.
+            Forgot it? Ask the site owner to reset it from the database dashboard.
           </p>
         )}
       </form>
