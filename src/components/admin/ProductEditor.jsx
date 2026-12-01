@@ -6,7 +6,7 @@ import { saveProduct, nextSort } from "../../lib/store.js";
 import { uploadProductImage } from "../../lib/images.js";
 import { money } from "../Price.jsx";
 import ColourPicker, { PALETTE, colourName } from "./ColourPicker.jsx";
-import { ALL_SIZES, sizesFor } from "../../data/sizes.js";
+import { ADULT_SIZES, KIDS_SIZES, OTHER_SIZES, ALL_SIZES, sizesFor } from "../../data/sizes.js";
 
 const BLANK = {
   id: "",
@@ -51,8 +51,19 @@ export default function ProductEditor({ product, all, onClose, notify }) {
   const [uploading, setUploading] = useState(false);
   const [showLib, setShowLib] = useState(false);
   const [error, setError] = useState("");
+  const [customSize, setCustomSize] = useState("");
   const fileRef = useRef(null);
 
+  const toggleSize = (sz) =>
+    setF((x) => ({ ...x, sizes: x.sizes.includes(sz) ? x.sizes.filter((v) => v !== sz) : [...x.sizes, sz] }));
+  const setSizeGroup = (list, on) =>
+    setF((x) => ({ ...x, sizes: on ? [...x.sizes, ...list.filter((v) => !x.sizes.includes(v))] : x.sizes.filter((v) => !list.includes(v)) }));
+  const addCustomSize = () => {
+    const v = customSize.trim().replace(/\s+/g, " ").slice(0, 14);
+    if (!v) return;
+    if (!f.sizes.some((sz) => sz.toLowerCase() === v.toLowerCase())) setF((x) => ({ ...x, sizes: [...x.sizes, v] }));
+    setCustomSize("");
+  };
   const set = (k) => (e) => setF((x) => ({ ...x, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
   const setImg = (i, patch) => setF((x) => ({ ...x, images: x.images.map((im, n) => (n === i ? { ...im, ...patch } : im)) }));
   const removeImg = (i) => setF((x) => ({ ...x, images: x.images.filter((_, n) => n !== i) }));
@@ -238,22 +249,69 @@ export default function ProductEditor({ product, all, onClose, notify }) {
           {/* Sizes */}
           <div>
             <span className={label}>Sizes offered</span>
-            <div className="flex flex-wrap gap-2">
-              {ALL_SIZES.map((sz) => {
-                const on = f.sizes.includes(sz);
-                return (
-                  <button
-                    type="button"
-                    key={sz}
-                    aria-pressed={on}
-                    onClick={() => setF((x) => ({ ...x, sizes: on ? x.sizes.filter((v) => v !== sz) : [...x.sizes, sz] }))}
-                    className={`rounded-full border px-4 py-2 text-sm font-bold transition ${on ? "border-sun bg-sun text-ink" : "border-white/20 text-bone/70 hover:border-sun"}`}
-                  >
-                    {sz}
-                  </button>
-                );
-              })}
+            {[["Adult sizes", ADULT_SIZES], ["Kids sizes (age in years)", KIDS_SIZES], ["Other", OTHER_SIZES]].map(([title, list]) => {
+              const allOn = list.every((sz) => f.sizes.includes(sz));
+              return (
+                <div key={title} className="mb-4">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-widest text-bone/50">{title}</span>
+                    {list.length > 1 && (
+                      <button type="button" onClick={() => setSizeGroup(list, !allOn)} className="text-xs font-bold text-sun hover:underline">
+                        {allOn ? "Clear" : "Select all"}
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {list.map((sz) => {
+                      const on = f.sizes.includes(sz);
+                      return (
+                        <button
+                          type="button"
+                          key={sz}
+                          aria-pressed={on}
+                          onClick={() => toggleSize(sz)}
+                          className={`rounded-full border px-4 py-2 text-sm font-bold transition ${on ? "border-sun bg-sun text-ink" : "border-white/20 text-bone/70 hover:border-sun"}`}
+                        >
+                          {sz}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+
+            {f.sizes.some((sz) => !ALL_SIZES.includes(sz)) && (
+              <div className="mb-4">
+                <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-bone/50">Your own sizes</span>
+                <div className="flex flex-wrap gap-2">
+                  {f.sizes.filter((sz) => !ALL_SIZES.includes(sz)).map((sz) => (
+                    <button
+                      type="button"
+                      key={sz}
+                      onClick={() => toggleSize(sz)}
+                      aria-label={`Remove size ${sz}`}
+                      className="rounded-full border border-sun bg-sun px-4 py-2 text-sm font-bold text-ink"
+                    >
+                      {sz} ✕
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-2">
+              <input
+                value={customSize}
+                onChange={(e) => setCustomSize(e.target.value)}
+                onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); addCustomSize(); } }}
+                placeholder="Add any other size, e.g. 16-17 or 4XL"
+                maxLength={14}
+                className="field !py-2.5 text-sm"
+              />
+              <button type="button" onClick={addCustomSize} className="btn-ghost shrink-0 !px-5 !py-2.5 text-sm">Add</button>
             </div>
+
             <p className="mt-2 text-xs text-bone/45">
               {f.sizes.length
                 ? "Customers pick from these sizes."
