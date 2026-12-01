@@ -8,12 +8,14 @@ import { useAuth } from "../hooks/useAuth.js";
 import { useLeads } from "../lib/store.js";
 import { IS_SUPABASE } from "../lib/supabase.js";
 import { href } from "../lib/router.js";
+import GalleryTab from "../components/admin/GalleryTab.jsx"
 
 const TABS = [
   ["products", "Products"],
   ["basket_orders", "Orders"],
   ["custom_orders", "Custom orders"],
   ["enquiries", "Enquiries"],
+  ["gallery", "Gallery"],
   ["settings", "Settings"],
 ];
 
@@ -91,6 +93,7 @@ export default function Admin() {
             Connect Supabase (see the README) to make changes permanent and shared.
           </p>
         )}
+        {tab === "gallery" && <GalleryTab notify={notify} />}
         {tab === "products" && <ProductsTab notify={notify} />}
         {tab === "basket_orders" && <LeadsTab table="basket_orders" notify={notify} />}
         {tab === "settings" && <SettingsTab auth={auth} notify={notify} />}

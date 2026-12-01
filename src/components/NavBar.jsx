@@ -6,6 +6,7 @@ import { href } from "../lib/router.js";
 const LINKS = [
   ["collections", "Shop"],
   ["lookbook", "Lookbook"],
+  ["gallery", "Gallery"],
   ["custom", "Custom"],
   ["about", "Story"],
   ["contact", "Contact"],

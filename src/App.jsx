@@ -14,6 +14,7 @@ import BasketToast from "./components/BasketToast.jsx";
 import { useRoute } from "./lib/router.js";
 import { useReveal } from "./hooks/useReveal.js";
 import { IS_DEMO } from "./lib/supabase.js";
+import Gallery from "./pages/Gallery.jsx";
 
 export default function App() {
   const { path, params } = useRoute();
@@ -30,6 +31,9 @@ export default function App() {
       break;
     case "lookbook":
       page = <Lookbook />;
+      break;
+    case "gallery":
+      page = <Gallery />;
       break;
     case "custom":
       page = <CustomOrder params={params} />;
